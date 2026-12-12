@@ -303,6 +303,112 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
   },
+  {
+    slug: 'jom',
+    title: 'Jom',
+    tagline: 'An AI travel planner, in development, that turns the RedNote and Instagram posts self travellers save into a day-by-day plan built around who is going.',
+    platform: 'Web & Mobile',
+    role: 'Solo product designer and full-stack engineer: research, architecture, LLM pipeline, UI',
+    timeline: 'In progress, started Dec 2026',
+    tools: ['Figma', 'Next.js', 'TypeScript', 'Supabase', 'Claude API', 'Claude Code'],
+    tags: ['Travel', 'AI / LLM', 'Full-stack', 'In development'],
+    accent: '#0E7C86',
+    cover: { src: img('jom', 'cover', 'svg'), alt: 'Jom pipeline: share a post, extract places, resolve map data, plan, go' },
+    sections: [
+      {
+        id: 'problem',
+        kind: 'text',
+        phase: 'discover',
+        title: 'The problem',
+        body: [
+          'Self travellers plan from saved posts on RedNote, Instagram and blogs, then rebuild everything by hand in notes or spreadsheets.',
+          'Generic AI itinerary tools plan for an average traveller. They ignore the details that decide whether a day works: babies or elderly parents, allergies, pace, budget, and whether the group came for food, photos, play or shopping.',
+          'Jom aims to keep the input to as few steps as possible, while letting every one of those details shape the plan.',
+        ],
+      },
+      {
+        id: 'constraints',
+        kind: 'insights',
+        phase: 'define',
+        title: 'Constraints I set',
+        body: [
+          'Jom is a side project with a free tier, so cost shapes the architecture as much as features do. These are targets from my planning estimates, not measured results yet.',
+        ],
+        items: [
+          { label: 'maximum running cost per month before revenue', value: 'US$20' },
+          { label: 'target LLM cost per generated 5-day plan', value: '~1¢' },
+          { label: 'first test destination, with English-only UI', value: 'Shanghai' },
+        ],
+      },
+      {
+        id: 'decisions',
+        kind: 'steps',
+        phase: 'ideate',
+        title: 'Key architecture decisions',
+        body: [
+          'Each decision is recorded as an architecture decision record (ADR) in the repo, with the options I rejected and why.',
+        ],
+        steps: [
+          {
+            title: 'Screenshots, not scraping',
+            detail: 'RedNote and Instagram forbid and block scraping. Users share a link plus a screenshot or copied caption, and a vision model reads it. It works on every platform and survives their changes.',
+          },
+          {
+            title: 'A staged LLM pipeline',
+            detail: 'A cheap model extracts places, a maps API supplies real coordinates and opening hours, and one structured call writes the plan. The LLM never invents a place.',
+          },
+          {
+            title: 'Cache everything shared',
+            detail: 'Extraction results are cached per link and places per place ID, so a popular influencer post is only processed once for every user who saves it.',
+          },
+          {
+            title: 'PWA first, native later',
+            detail: 'One responsive web app ships to every phone on day one and makes public plans searchable. An Expo app follows for the iOS share sheet.',
+          },
+          {
+            title: 'A modular monolith on free tiers',
+            detail: 'Next.js, Supabase (Postgres with row-level security, Auth, Storage, Realtime) and a background job runner. No microservices: one person runs it.',
+          },
+          {
+            title: 'Amap for China',
+            detail: 'Google Maps is unreliable in mainland China, so Shanghai places and transit routes come from Amap, converted from its GCJ-02 coordinates for display.',
+          },
+        ],
+        images: [
+          {
+            src: img('jom', 'architecture', 'svg'),
+            alt: 'Architecture: web and Expo clients call a Next.js server, which uses Supabase and a background job runner that calls the LLM and maps APIs',
+            caption: 'Planned architecture',
+          },
+        ],
+      },
+      {
+        id: 'roadmap',
+        kind: 'steps',
+        phase: 'design',
+        title: 'Roadmap',
+        body: ['Core plan generation ships first. Group and social features wait until real travellers have used a plan on a real trip.'],
+        steps: [
+          { title: 'Discover', detail: 'Interview self travellers, wireframe trip setup, import and plan, and collect real posts as an evaluation set.' },
+          { title: 'Core plan', detail: 'Trip preferences, link and screenshot import, a day-by-day plan on a map, and swapping a stop.' },
+          { title: 'Groups and voting', detail: 'Invite friends before or after planning; everyone votes to keep or change each stop, live.' },
+          { title: 'Split bill', detail: 'Log who paid during the trip and settle up afterwards with the fewest transfers.' },
+          { title: 'PDF travel guide', detail: 'One long, colourful page per trip with photos, short descriptions and reminders.' },
+          { title: 'Public plans', detail: 'Publish a plan so others can follow it, with likes, comments and badges for creators.' },
+        ],
+      },
+      {
+        id: 'measure',
+        kind: 'text',
+        phase: 'test',
+        title: 'How I will measure it',
+        body: [
+          'An evaluation suite runs in CI against real saved posts. It scores how many places are extracted correctly, and checks every plan for closed venues, allergy conflicts and unrealistic travel times.',
+          'Every LLM call logs its tokens and cost, so the cost per plan on this page will be replaced with measured numbers once the first testers use Jom on a trip to Shanghai.',
+        ],
+      },
+    ],
+  },
   // Real client work. Structure and decisions are read from the delivered screens.
   {
     slug: 'fitnect',

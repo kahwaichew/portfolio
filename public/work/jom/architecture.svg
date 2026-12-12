@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 952" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <rect width="1520" height="952" fill="#FFFFFF"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A9A9C"/></marker></defs>
+  <text x="48" y="68" font-size="30" font-weight="700" fill="#0B3B40">One app, one database, and a job runner that owns every LLM call</text>
+  <g fill="none" stroke="#8A9A9C" stroke-width="2.5">
+    <path d="M460 232V308" marker-end="url(#a)"/><path d="M1060 232V308" marker-end="url(#a)"/>
+    <path d="M400 440V576" marker-end="url(#a)"/><path d="M1140 440V576" marker-end="url(#a)"/>
+    <path d="M966 708V768" marker-end="url(#a)"/><path d="M1314 708V768" marker-end="url(#a)"/>
+    <path d="M808 644H748" marker-end="url(#a)"/>
+  </g>
+  <g font-size="26" text-anchor="middle">
+    <rect x="240" y="120" width="440" height="112" rx="16" fill="none" stroke="#8A9A9C" stroke-width="2.5"/>
+    <text x="460" y="168" font-weight="700" fill="#0B3B40">Web PWA</text>
+    <text x="460" y="204" font-size="23" fill="#557477">Next.js, installable, phase 1</text>
+    <rect x="840" y="120" width="440" height="112" rx="16" fill="none" stroke="#8A9A9C" stroke-width="2.5"/>
+    <text x="1060" y="168" font-weight="700" fill="#0B3B40">Expo app</text>
+    <text x="1060" y="204" font-size="23" fill="#557477">iOS and Android share sheet, phase 6</text>
+    <rect x="240" y="312" width="1040" height="128" rx="16" fill="none" stroke="#8A9A9C" stroke-width="2.5"/>
+    <text x="760" y="364" font-weight="700" fill="#0B3B40">Next.js server</text>
+    <text x="760" y="404" font-size="23" fill="#557477">Server actions and API routes: auth, quota check, CRUD, PDF render</text>
+    <rect x="808" y="580" width="664" height="128" rx="16" fill="#0E7C86" fill-opacity="0.12" stroke="#0E7C86" stroke-width="4"/>
+    <text x="1140" y="632" font-weight="700" fill="#0B3B40">Background jobs</text>
+    <text x="1140" y="672" font-size="23" fill="#0B3B40">Extract, resolve places, plan, with retries</text>
+    <rect x="808" y="772" width="316" height="112" rx="16" fill="none" stroke="#8A9A9C" stroke-width="2.5"/>
+    <text x="966" y="820" font-weight="700" fill="#0B3B40">LLM API</text>
+    <text x="966" y="856" font-size="23" fill="#557477">Claude Haiku 5.5</text>
+    <rect x="1156" y="772" width="316" height="112" rx="16" fill="none" stroke="#8A9A9C" stroke-width="2.5"/>
+    <text x="1314" y="820" font-weight="700" fill="#0B3B40">Places and routes</text>
+    <text x="1314" y="856" font-size="23" fill="#557477">Amap for China</text>
+  </g>
+  <g font-size="24" text-anchor="middle">
+    <rect x="48" y="580" width="696" height="320" rx="16" fill="none" stroke="#8A9A9C" stroke-width="2.5"/>
+    <text x="80" y="628" text-anchor="start" font-size="26" font-weight="700" fill="#0B3B40">Supabase</text>
+    <rect x="80" y="660" width="300" height="80" rx="12" fill="none" stroke="#8A9A9C" stroke-width="2"/><text x="230" y="708" fill="#0B3B40">Postgres + RLS</text>
+    <rect x="412" y="660" width="300" height="80" rx="12" fill="none" stroke="#8A9A9C" stroke-width="2"/><text x="562" y="708" fill="#0B3B40">Auth</text>
+    <rect x="80" y="772" width="300" height="80" rx="12" fill="none" stroke="#8A9A9C" stroke-width="2"/><text x="230" y="820" fill="#0B3B40">Storage (uploads, PDFs)</text>
+    <rect x="412" y="772" width="300" height="80" rx="12" fill="none" stroke="#8A9A9C" stroke-width="2"/><text x="562" y="820" fill="#0B3B40">Realtime (group votes)</text>
+  </g>
+</svg>
