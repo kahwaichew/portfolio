@@ -3,9 +3,10 @@ import { Link } from 'react-router';
 
 const NAV_ITEMS = [
   { name: 'About', hash: '#about' },
-  { name: 'Work', hash: '#work' },
-  { name: 'Process', hash: '#process' },
+  { name: 'Featured', hash: '#featured' },
   { name: 'Projects', hash: '#projects' },
+  { name: 'UI/UX', hash: '#work' },
+  { name: 'Process', hash: '#process' },
   { name: 'Contact', hash: '#contact' },
 ];
 
@@ -42,7 +43,7 @@ export default function Header() {
         </nav>
 
         <Link
-          to="/#work"
+          to="/#featured"
           className="md:hidden text-sm font-semibold text-brand px-4 py-2 rounded-full border border-indigo-100 bg-indigo-50"
         >
           View work

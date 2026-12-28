@@ -27,7 +27,7 @@ export default function Hero() {
   };
 
   return (
-    <section id="about" className="relative w-full pt-10 pb-20 md:py-24 bg-gradient-to-b from-indigo-50/50 via-white to-slate-50/50 overflow-hidden">
+    <section id="about" className="relative w-full pt-10 pb-20 md:py-24 bg-gradient-to-b from-indigo-50 via-slate-50 to-slate-100 overflow-hidden">
       {/* Decorative Blur Background Circles */}
       <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-gradient-to-bl from-brand/10 to-indigo-100/30 rounded-full blur-3xl -z-10" />
       <div className="absolute bottom-10 left-10 w-[300px] h-[300px] bg-sky-100/20 rounded-full blur-3xl -z-10" />
@@ -91,7 +91,7 @@ export default function Hero() {
             id="hero-actions"
           >
             <a
-              href="#work"
+              href="#featured"
               className="inline-flex items-center justify-center px-6 py-3.5 rounded-full font-semibold text-sm bg-brand text-white shadow-lg shadow-brand/25 hover:bg-brand-dark hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 group"
             >
               View My Work

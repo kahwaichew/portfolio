@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, ExternalLink, Frame, Quote } from 'lucide-react';
-import { CASE_STUDIES, getCaseStudy } from '../data/caseStudies';
-import { PHASES } from '../components/Process';
+import { ArrowLeft, ArrowRight, Code2, ExternalLink, Frame, Quote } from 'lucide-react';
+import { ALL_CASE_STUDIES, FEATURED, getCaseStudy } from '../data/caseStudies';
+import { PHASES, PHASES_WITH_BUILD } from '../components/Process';
+import { AgentLoop, Findings, StackLayers, Versions } from '../components/BuildSections';
 import CaseImageView from '../components/CaseImageView';
 import Lightbox from '../components/Lightbox';
 import NotFound from './NotFound';
@@ -26,8 +27,9 @@ function CaseStudyView({ study }: { study: CaseStudy }) {
   const allImages = useMemo(() => study.sections.flatMap((s) => s.images ?? []), [study]);
   const openImage = (image: CaseImage) => setLightboxIndex(allImages.indexOf(image));
 
-  const position = CASE_STUDIES.indexOf(study);
-  const next = CASE_STUDIES[(position + 1) % CASE_STUDIES.length];
+  const position = ALL_CASE_STUDIES.indexOf(study);
+  const next = ALL_CASE_STUDIES[(position + 1) % ALL_CASE_STUDIES.length];
+  const phases = study.sections.some((s) => s.phase === 'build') ? PHASES_WITH_BUILD : PHASES;
 
   const meta = [
     { label: 'Role', value: study.role },
@@ -42,7 +44,7 @@ function CaseStudyView({ study }: { study: CaseStudy }) {
       <header className="w-full pt-12 pb-16" style={{ backgroundColor: `${study.accent}0f` }}>
         <div className="max-w-7xl mx-auto px-6">
           <Link
-            to="/#work"
+            to={study === FEATURED ? '/#featured' : '/#work'}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-brand mb-8"
           >
             <ArrowLeft className="w-4 h-4" /> All work
@@ -68,8 +70,28 @@ function CaseStudyView({ study }: { study: CaseStudy }) {
             ))}
           </dl>
 
-          {(study.figmaUrl || study.prototypeUrl) && (
+          {(study.figmaUrl || study.prototypeUrl || study.repoUrl || study.appUrl) && (
             <div className="flex flex-wrap gap-3 mt-8">
+              {study.repoUrl && (
+                <a
+                  href={study.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800"
+                >
+                  <Code2 className="w-4 h-4" /> View the code
+                </a>
+              )}
+              {study.appUrl && (
+                <a
+                  href={study.appUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-brand hover:text-brand"
+                >
+                  <ExternalLink className="w-4 h-4" /> Open {study.title}
+                </a>
+              )}
               {study.figmaUrl && (
                 <a
                   href={study.figmaUrl}
@@ -106,7 +128,7 @@ function CaseStudyView({ study }: { study: CaseStudy }) {
       {/* Process stepper */}
       <nav aria-label="Design process" className="border-b border-slate-100 bg-white">
         <ol className="max-w-7xl mx-auto px-6 py-5 flex gap-2 overflow-x-auto">
-          {PHASES.map((phase, i) => {
+          {phases.map((phase, i) => {
             const firstSection = study.sections.find((s) => s.phase === phase.id);
             return (
               <li key={phase.id} className="flex items-center gap-2 shrink-0">
@@ -122,7 +144,7 @@ function CaseStudyView({ study }: { study: CaseStudy }) {
                     {phase.title}
                   </span>
                 )}
-                {i < PHASES.length - 1 && <span className="text-slate-300">→</span>}
+                {i < phases.length - 1 && <span className="text-slate-300">→</span>}
               </li>
             );
           })}
@@ -163,7 +185,7 @@ function CaseStudyView({ study }: { study: CaseStudy }) {
               className="scroll-mt-28"
             >
               <span className="font-mono text-[10px] font-bold tracking-widest uppercase" style={{ color: study.accent }}>
-                {PHASES.find((p) => p.id === section.phase)?.title}
+                {phases.find((p) => p.id === section.phase)?.title}
               </span>
               <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 tracking-tight mt-1 mb-5">
                 {section.title}
@@ -175,6 +197,22 @@ function CaseStudyView({ study }: { study: CaseStudy }) {
               ))}
               <SectionContent section={section} />
               <SectionImages section={section} onOpen={openImage} />
+              {section.links && (
+                <ul className="flex flex-wrap gap-x-6 gap-y-2 mt-6">
+                  {section.links.map((l) => (
+                    <li key={l.url}>
+                      <a
+                        href={l.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-dark"
+                      >
+                        {l.label} <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </motion.section>
           ))}
         </div>
@@ -288,6 +326,14 @@ function SectionContent({ section }: { section: CaseSection }) {
           )}
         </div>
       );
+    case 'versions':
+      return <Versions versions={section.versions} />;
+    case 'agent':
+      return <AgentLoop section={section} />;
+    case 'findings':
+      return <Findings findings={section.findings} />;
+    case 'stack':
+      return <StackLayers layers={section.layers} />;
     default:
       return null;
   }

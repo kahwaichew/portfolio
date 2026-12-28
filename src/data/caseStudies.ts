@@ -1,4 +1,5 @@
 import type { CaseStudy } from '../types';
+import { JOM } from './jom';
 import fitnectImg from '../assets/images/fitnect.jpg';
 import mrtoyImg from '../assets/images/mrtoy.jpg';
 
@@ -524,4 +525,9 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
 ];
 
-export const getCaseStudy = (slug: string | undefined) => CASE_STUDIES.find((c) => c.slug === slug);
+/** The project with its own section at the top of the home page. */
+export const FEATURED: CaseStudy = JOM;
+
+export const ALL_CASE_STUDIES: CaseStudy[] = [FEATURED, ...CASE_STUDIES];
+
+export const getCaseStudy = (slug: string | undefined) => ALL_CASE_STUDIES.find((c) => c.slug === slug);

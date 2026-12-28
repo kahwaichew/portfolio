@@ -24,13 +24,13 @@ Personal portfolio of a software engineer and UI/UX designer. It has UI/UX case 
 src/
   components/   Section components, Lightbox, SelectedWork, Process
   pages/        Home, CaseStudy, NotFound
-  data/         Typed content: caseStudies, projects, skills, research
+  data/         Typed content: caseStudies, jom (the featured project), projects, skills, research
   hooks/        useDocumentTitle, useScrollToHash
   test/         Data-integrity and routing tests
 public/work/    Case-study images (Figma exports and renders of design/), one folder per case study
 ```
 
-Case studies are data-driven. Each one is a `CaseStudy` object in `src/data/caseStudies.ts` made of typed sections (`text`, `insights`, `personas`, `steps`, `palette`, `gallery`). `pages/CaseStudy.tsx` renders each section by its `kind`. Adding a case study takes no new UI code.
+Case studies are data-driven. Each one is a `CaseStudy` object in `src/data/caseStudies.ts` made of typed sections (`text`, `insights`, `personas`, `steps`, `palette`, `gallery`, and for built products `versions`, `agent`, `findings`, `stack`). `pages/CaseStudy.tsx` renders each section by its `kind`. Adding a case study takes no new UI code.
 
 ## Run locally
 

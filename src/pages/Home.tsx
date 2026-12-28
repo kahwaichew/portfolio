@@ -1,4 +1,5 @@
 import Hero from '../components/Hero';
+import Featured from '../components/Featured';
 import SelectedWork from '../components/SelectedWork';
 import Process from '../components/Process';
 import Skills from '../components/Skills';
@@ -12,10 +13,12 @@ export default function Home() {
   return (
     <>
       <Hero />
+      {/* Backgrounds alternate from here: white, grey, white... Swap them when reordering */}
+      <Featured />
+      <Projects />
       <SelectedWork />
       <Process />
       <Skills />
-      <Projects />
       <Research />
     </>
   );

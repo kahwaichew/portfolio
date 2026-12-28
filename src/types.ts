@@ -59,7 +59,7 @@ export interface Persona {
 }
 
 /** The UX process phase each section belongs to, shown in the case-study stepper. */
-export type ProcessPhase = 'discover' | 'define' | 'ideate' | 'design' | 'test';
+export type ProcessPhase = 'discover' | 'define' | 'ideate' | 'design' | 'build' | 'test';
 
 interface BaseSection {
   id: string;
@@ -67,6 +67,8 @@ interface BaseSection {
   phase: ProcessPhase;
   body?: string[];
   images?: CaseImage[];
+  /** Sources a reader can check, such as a decision record in the repository. */
+  links?: { label: string; url: string }[];
 }
 
 export type CaseSection =
@@ -75,6 +77,16 @@ export type CaseSection =
   | (BaseSection & { kind: 'personas'; personas: Persona[] })
   | (BaseSection & { kind: 'steps'; steps: { title: string; detail: string }[] })
   | (BaseSection & { kind: 'palette'; colors: { name: string; hex: string }[]; fonts: string[] })
+  | (BaseSection & { kind: 'versions'; versions: { when: string; title: string; detail: string; outcome: string }[] })
+  | (BaseSection & {
+      kind: 'agent';
+      tools: { name: string; detail: string }[];
+      blocks: string[];
+      hints: string[];
+      limits: { label: string; value: string }[];
+    })
+  | (BaseSection & { kind: 'findings'; findings: { title: string; problem: string; cause: string; fix: string }[] })
+  | (BaseSection & { kind: 'stack'; layers: { layer: string; parts: { name: string; note?: string }[] }[] })
   | (BaseSection & {
       kind: 'gallery';
       layout: 'mobile' | 'web';
@@ -95,5 +107,8 @@ export interface CaseStudy {
   accent: string; // hex used for the cover background and highlights
   figmaUrl?: string;
   prototypeUrl?: string;
+  repoUrl?: string;
+  /** The running product. */
+  appUrl?: string;
   sections: CaseSection[];
 }
