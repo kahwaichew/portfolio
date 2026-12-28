@@ -1,8 +1,10 @@
 import { motion } from 'motion/react';
-import { Search, Target, Lightbulb, PenTool, FlaskConical } from 'lucide-react';
+import { Code2, Search, Target, Lightbulb, PenTool, FlaskConical } from 'lucide-react';
 import type { ProcessPhase } from '../types';
 
-export const PHASES: { id: ProcessPhase; title: string; detail: string; icon: typeof Search }[] = [
+type Phase = { id: ProcessPhase; title: string; detail: string; icon: typeof Search };
+
+export const PHASES: Phase[] = [
   { id: 'discover', title: 'Discover', detail: 'Interviews, surveys, competitor audits', icon: Search },
   { id: 'define', title: 'Define', detail: 'Personas, problem statements, HMW', icon: Target },
   { id: 'ideate', title: 'Ideate', detail: 'User flows, IA, low-fi wireframes', icon: Lightbulb },
@@ -10,9 +12,14 @@ export const PHASES: { id: ProcessPhase; title: string; detail: string; icon: ty
   { id: 'test', title: 'Test', detail: 'Usability tests, iteration, hand-off', icon: FlaskConical },
 ];
 
+const BUILD_PHASE: Phase = { id: 'build', title: 'Build', detail: 'Architecture, code, release', icon: Code2 };
+
+/** Case studies of products that were also built get a Build step before Test. */
+export const PHASES_WITH_BUILD: Phase[] = [...PHASES.slice(0, -1), BUILD_PHASE, ...PHASES.slice(-1)];
+
 export default function Process() {
   return (
-    <section id="process" className="w-full py-20 bg-slate-50/50 border-y border-slate-100">
+    <section id="process" className="w-full py-20 bg-slate-100/70 border-y border-slate-200/60">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-left mb-12 flex flex-col items-start">
           <span className="inline-block px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase bg-pink-50 text-pink-700 mb-3 border border-pink-100">

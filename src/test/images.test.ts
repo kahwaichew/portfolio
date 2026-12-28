@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { CASE_STUDIES } from '../data/caseStudies';
+import { ALL_CASE_STUDIES } from '../data/caseStudies';
 
 describe('case study images', () => {
-  const publicImages = CASE_STUDIES.flatMap((c) => [c.cover, ...c.sections.flatMap((s) => s.images ?? [])])
+  const publicImages = ALL_CASE_STUDIES.flatMap((c) => [c.cover, ...c.sections.flatMap((s) => s.images ?? [])])
     .map((image) => image.src)
     .filter((src) => src.startsWith('/work/'));
 

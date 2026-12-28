@@ -5,7 +5,7 @@ import { Users, Cpu, Award, Zap, ArrowRight } from 'lucide-react';
 
 export default function Projects() {
   return (
-    <section id="projects" className="w-full py-20 bg-slate-50/50 border-y border-slate-100">
+    <section id="projects" className="w-full py-20 bg-slate-100/70 border-y border-slate-200/60">
       <div className="max-w-7xl mx-auto px-6">
         {/* Section Header */}
         <div className="text-left mb-14 flex flex-col items-start" id="projects-header">

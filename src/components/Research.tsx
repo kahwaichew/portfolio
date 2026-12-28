@@ -4,7 +4,7 @@ import { ExternalLink, BookOpen, ShieldCheck } from 'lucide-react';
 
 export default function Research() {
   return (
-    <section id="research" className="w-full py-20 bg-indigo-50/20 border-t border-slate-100">
+    <section id="research" className="w-full py-20 bg-slate-100/70 border-y border-slate-200/60">
       <div className="max-w-7xl mx-auto px-6">
         {/* Section Header */}
         <div className="text-left mb-12 flex flex-col items-start" id="research-header">

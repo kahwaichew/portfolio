@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { SKILL_CATEGORIES } from '../data/skills';
-import { Smartphone, Code, Database, Compass } from 'lucide-react';
+import { Smartphone, Code, Database, Compass, Server, Sparkles } from 'lucide-react';
 
 export default function Skills() {
   // Let's map icons to skill divisions for visual excellence
@@ -8,8 +8,12 @@ export default function Skills() {
     switch (id) {
       case 'mobile':
         return <Smartphone className="w-5 h-5 text-indigo-600 animate-pulse" />;
-      case 'web-backend':
+      case 'ai':
+        return <Sparkles className="w-5 h-5 text-amber-600" />;
+      case 'frontend':
         return <Code className="w-5 h-5 text-blue-600" />;
+      case 'backend':
+        return <Server className="w-5 h-5 text-violet-600" />;
       case 'data-infra':
         return <Database className="w-5 h-5 text-emerald-600" />;
       case 'design-tools':
@@ -32,8 +36,8 @@ export default function Skills() {
           </h2>
         </div>
 
-        {/* Categories Grid - 4 Columns on desktop, 1 on mobile */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="skills-grid">
+        {/* Categories Grid - 3 columns on desktop, 1 on mobile */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="skills-grid">
           {SKILL_CATEGORIES.map((category, index) => (
             <motion.div
               key={category.id}

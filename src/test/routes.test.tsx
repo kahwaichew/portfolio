@@ -3,7 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import App from '../App';
-import { CASE_STUDIES } from '../data/caseStudies';
+import { ALL_CASE_STUDIES } from '../data/caseStudies';
 import { PROJECTS } from '../data/projects';
 
 const renderAt = (path: string) =>
@@ -16,7 +16,7 @@ const renderAt = (path: string) =>
 describe('routing', () => {
   it('lists every case study on the home page', () => {
     renderAt('/');
-    for (const study of CASE_STUDIES) {
+    for (const study of ALL_CASE_STUDIES) {
       expect(screen.getByRole('link', { name: new RegExp(study.title) })).toHaveAttribute(
         'href',
         `/work/${study.slug}`,
@@ -24,7 +24,7 @@ describe('routing', () => {
     }
   });
 
-  it.each(CASE_STUDIES)('renders the $slug case study with every section', (study) => {
+  it.each(ALL_CASE_STUDIES)('renders the $slug case study with every section', (study) => {
     renderAt(`/work/${study.slug}`);
     expect(screen.getByRole('heading', { level: 1, name: study.title })).toBeInTheDocument();
     for (const section of study.sections) {
